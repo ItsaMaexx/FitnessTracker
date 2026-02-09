@@ -3,6 +3,7 @@ package com.example.fitnesstracker.apiHandlers
 import com.example.fitnesstracker.apiHandlers.dataClasses.Root
 import com.example.fitnesstracker.apiHandlers.dataClasses.Workout
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
@@ -18,4 +19,8 @@ interface ApiHandler {
 
         @POST("workouts")
         suspend fun sendWorkout(@Body workout: Workout): Workout
+
+        @DELETE("workouts/{id}")
+        suspend fun deleteWorkout(@Path("id") id: Long?)
+
 }

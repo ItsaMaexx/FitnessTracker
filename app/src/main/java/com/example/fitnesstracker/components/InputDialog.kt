@@ -1,5 +1,6 @@
 package com.example.fitnesstracker.components
 
+import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -13,8 +14,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.KeyboardType
+import com.example.fitnesstracker.MainActivity
 import com.example.fitnesstracker.apiHandlers.dataClasses.Workout
 import com.example.fitnesstracker.apiHandlers.sendWorkout
+import com.example.fitnesstracker.db.AppDatabase.Companion.getDatabase
+import com.example.fitnesstracker.db.WorkoutEntity
 import kotlinx.coroutines.launch
 
 @Composable
@@ -25,6 +29,8 @@ fun InputDialog(onDismiss: () -> Unit) {
     var workoutReps by remember { mutableStateOf("") }
     var workoutNotes by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
+    val db = getDatabase(MainActivity())
+
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -61,16 +67,31 @@ fun InputDialog(onDismiss: () -> Unit) {
                 if (workoutDate.isNotEmpty() && workoutType.isNotEmpty() && workoutSets.isNotEmpty() && workoutReps.isNotEmpty()) {
                     scope.launch {
                         val workout = Workout(
-                            id = null,
+                            _id = "",
                             workout = workoutType,
                             sets = workoutSets.toLong(),
                             reps = workoutReps.toLong(),
                             date = workoutDate,
-                            v = null,
+                            __v = null,
                             workoutNumber = null,
                             notes = workoutNotes
                         )
-                        sendWorkout(workout)
+                        try {
+                            sendWorkout(workout)
+                        } catch (e: Exception) {
+                            Log.e("SavingWorkout","Error sending workout: ${e.message}. Storing locally")
+                            val localWorkout = WorkoutEntity(
+                                localId = 0,
+                                serverId = "",
+                                workout = workout.workout,
+                                sets = workout.sets,
+                                reps = workout.reps,
+                                date = workout.date,
+                                notes = workout.notes
+                            )
+
+                            db.workoutDao().insertAll(listOf(localWorkout))
+                        }
                         onDismiss()
                     }
                 }

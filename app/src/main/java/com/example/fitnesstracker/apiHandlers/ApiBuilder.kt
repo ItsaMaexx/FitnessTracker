@@ -41,7 +41,7 @@ suspend fun getWorkouts(): Root? {
         result
     } catch(e: Exception) {
         Log.e("Error","Failed: ${e.message}")
-        null
+        throw e
     }
 }
 
@@ -54,4 +54,14 @@ suspend fun sendWorkout(workout: Workout) {
         throw Exception(e.message)
     }
 }
+
+suspend fun deleteWorkout(id: Long?) {
+    try {
+        val result = apiHandler.deleteWorkout(id)
+        Log.i("DELETE", "Data: $result")
+    } catch (e: Exception) {
+        Log.e("DELETE", "Failed: ${e.message}")
+    }
+}
+
 

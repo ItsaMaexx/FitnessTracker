@@ -44,7 +44,6 @@ fun WorkoutCard(workout: Workout, modifier: Modifier = Modifier, onClick: () -> 
                 Text(text = "Sätze: ${workout.sets}");
                 Text(text = "Wiederholungen: ${workout.reps}");
                 Text(text = "Notiz: ${workout.notes ?: "Keine Notiz"}");
-                Text(text = "ID: ${workout.id ?: "Keine Notiz"}");
             }
             FilledTonalIconButton(
                 onClick = onClick,
@@ -59,13 +58,13 @@ fun WorkoutCard(workout: Workout, modifier: Modifier = Modifier, onClick: () -> 
 @Composable
 fun WorkoutCardPreview(){
     val workout = Workout(
-        id = "123515",
+        _id = "123515",
         workoutNumber = 1,
         workout = "Bankdrücken",
         sets = 3,
         reps = 12,
         date = "12.02.2025aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        v = 0,
+        __v = 0,
         notes = null,
     )
     WorkoutCard(workout , onClick = {})
